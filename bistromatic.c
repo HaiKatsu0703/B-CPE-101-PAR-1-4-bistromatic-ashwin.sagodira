@@ -41,11 +41,13 @@ int error(char *str)
     for (int i = 0; str[i] != '\0'; i++) {
         if (str[i] == ')') {
             j++;
-            chiant(i, str);
+            if (chiant(i, str) == 84)
+                return 84;
         }
         if (str[i] == '(') {
             k++;
-            chiant(i, str);
+            if (chiant(i, str) == 84)
+                return 84;
         }
     }
     if (j != k) {
