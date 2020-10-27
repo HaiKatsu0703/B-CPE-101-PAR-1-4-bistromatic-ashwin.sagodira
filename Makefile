@@ -6,6 +6,7 @@
 ##
 
 SRC	=	bistromatic.c	\
+		translate.c
 
 OBJ	=	$(SRC)
 

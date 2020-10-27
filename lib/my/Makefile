@@ -39,7 +39,6 @@ SRC	=	my_putstr.c	\
 		my_strdup.c	\
 		my_compute_power_rec.c	\
 		my_result.c	\
-		translate.c	\
 		add_positive.c	\
 		infin_add.c	\
 		my_define.c	\

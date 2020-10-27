@@ -5,7 +5,7 @@
 ** Translate the string with the good char ex : 1+1 -> l!l
 */
 
-#include "../../include/my.h"
+#include "include/my.h"
 #include <unistd.h>
 
 char *translate_str(char *str, char *defnb, char *defop, char *refop)
@@ -29,13 +29,14 @@ char *translate_str(char *str, char *defnb, char *defop, char *refop)
             }
         }
     }
+    str[i] = '\0';
     return str;
 }
 
 int translate(char *str, char *defnb, char *defop)
 {
     char *refop = "()+-*/%";
-    str = translate_str(str, defnb, defop, refop);
-    //my_putstr(str);
+    translate_str(str, defnb, defop, refop);
     return 0;
 }
+
