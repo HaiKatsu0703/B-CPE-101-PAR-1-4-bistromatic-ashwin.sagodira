@@ -17,7 +17,7 @@ int chiant(int i, char *str)
             || str[i] == '/' || str[i] == ')' || str[i] == '\0')
             return 0;
         else {
-            my_putstr("syntaxe error\n");
+            my_putstr("syntaxe error");
             return 84;
         }
     } else {
@@ -26,7 +26,7 @@ int chiant(int i, char *str)
             || str[i] == '%' || str[i] == '/' || str[i] == '(')
             return 0;
         else {
-            my_putstr("syntaxe error\n");
+            my_putstr("syntaxe error");
             return 84;
         }
     }
@@ -51,7 +51,7 @@ int error(char *str)
         }
     }
     if (j != k) {
-        my_putstr("syntaxe error\n");
+        my_putstr("syntaxe error");
         return 84;
     }
     return 0;
@@ -76,26 +76,29 @@ int where_to_start(char *str, char *defnb, char *defop, char* k)
     int a = 0;
     int i = 0;
     char *tmp;
+
     translate(str, defnb, defop);
     //must have nb1 and nb2 from str, need to isolate thoses strings
     tmp = str;
+    //my_putstr(tmp);
     if (error(str) == 84)
         return 0;
-    my_putchar('a');
-    /*while (str[i] != ')') {
+/*    while (str[i] != ')') {
         if (str[i] == '(')
             a = i;
         i++;
-    }*/
-    //tmp = isolate_calc(i, a, tmp);
+    }
+    my_put_nbr(a);
+    tmp = isolate_calc(i, a, tmp);
     //tmp = res_par(tmp); resultat du calcul des parentheses.
     //infin_add(nb1, nb2);
+    */
     return 0;
 }
 
 int main(int argc, char **argv)
 {
-    int buff_size = 6666666;
+    int buff_size = 4096;
     char buff[buff_size + 1];
     int offset = 0;
     int len = read(0, buff + offset, buff_size - offset);

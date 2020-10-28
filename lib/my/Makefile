@@ -44,6 +44,7 @@ SRC	=	my_putstr.c	\
 		my_define.c	\
 		my_strdup2.c	\
 		add_negative.c	\
+		translate.c	\
 
 OBJ	=	$(SRC:.c=.o)
 
