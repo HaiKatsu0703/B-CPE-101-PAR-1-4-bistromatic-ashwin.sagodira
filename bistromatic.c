@@ -7,17 +7,15 @@
 
 #include <unistd.h>
 #include "include/my.h"
-#include <stdio.h>
 
 int chiant(int i, char *str)
 {
     if (str[i] == ')') {
         i++;
         if (str[i] == '+' || str[i] == '-' || str[i] == '*' || str[i] == '%'
-            || str[i] == '/' || str[i] == ')' || str[i] == '\0')
+            || str[i] == '/' || str[i] == ')' || str[i] == '\n')
             return 0;
         else {
-            my_putstr("syntaxe error");
             return 84;
         }
     } else {
@@ -26,7 +24,6 @@ int chiant(int i, char *str)
             || str[i] == '%' || str[i] == '/' || str[i] == '(')
             return 0;
         else {
-            my_putstr("syntaxe error");
             return 84;
         }
     }
@@ -37,8 +34,8 @@ int error(char *str)
 {
     int j = 0;
     int k = 0;
-    
-    for (int i = 0; str[i] != '\0'; i++) {
+
+    for (int i = 0; str[i] != '\n'; i++) {
         if (str[i] == ')') {
             j++;
             if (chiant(i, str) == 84)
@@ -51,48 +48,75 @@ int error(char *str)
         }
     }
     if (j != k) {
-        my_putstr("syntaxe error");
         return 84;
     }
     return 0;
 }
 
-int isolate_calc(int i, int a, char *tmp)
+char *isolate_calc(int i, int a, char *tmp)
 {
     int j = 0;
-    int k = a;
-    
-    while (tmp[j] != tmp[a]) {
+    int k = a + 1;
+
+    if (a == 0)
+        return tmp;
+    while(k < i) {
         tmp[j] = tmp[k];
         k++;
+        j++;
     }
-    tmp[k] = '\0';
+    tmp[j] = '\0';
     my_putstr(tmp);
-    return 0;
+    return tmp;
 }
 
-int where_to_start(char *str, char *defnb, char *defop, char* k)
+char *integrate_res(char *str, char *tmp, int i, int a)
+{
+    int k = my_strlen(tmp);
+    int l = i;
+    char fin[my_strlen(str) - i];
+
+    i++;
+    for (int j = 0; i < my_strlen(str); j++) {
+        fin[j] = str[i];
+        i++;
+    }
+    for (int j = 0; j < k; j++) {
+        str[a] = tmp[j];
+        a++;
+    }
+    for (int j = 0; fin[j] != '\n'; j++) {
+        str[a] = fin[j];
+        a++;
+    }
+    str[a] = '\0';
+    my_putstr(str);
+    return str;
+}
+
+int where_to_start(char *str, char *defnb, char *defop, char *k)
 {
     int a = 0;
     int i = 0;
     char *tmp;
+    char testmp[] = "1090";
 
     translate(str, defnb, defop);
-    //must have nb1 and nb2 from str, need to isolate thoses strings
     tmp = str;
-    //my_putstr(tmp);
-    if (error(str) == 84)
+    if (error(str) == 84) {
+        my_putstr("syntaxe error\n");
         return 0;
-/*    while (str[i] != ')') {
+    }
+    while (str[i] != ')') {
         if (str[i] == '(')
             a = i;
         i++;
     }
-    my_put_nbr(a);
-    tmp = isolate_calc(i, a, tmp);
+    //isolate_calc(i, a, tmp);
+    //my_putstr(tmp);
     //tmp = res_par(tmp); resultat du calcul des parentheses.
-    //infin_add(nb1, nb2);
-    */
+    //envoyer tmp dans fonction de ashwin
+    //integrate_res(str, testmp, i, a);
     return 0;
 }
 

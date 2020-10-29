@@ -29,14 +29,15 @@ char *translate_str(char *str, char *defnb, char *defop, char *refop)
             }
         }
     }
-    str[i] = '\0';
     return str;
 }
 
 int translate(char *str, char *defnb, char *defop)
 {
     char *refop = "()+-*/%";
-    str = translate_str(str, defnb, defop, refop);
+    int i = my_strlen(str);
+
+    translate_str(str, defnb, defop, refop);
     return 0;
 }
 
