@@ -136,6 +136,10 @@ int main(int argc, char **argv)
     buff[offset] = '\0';
     if (len < 0)
         return (84);
+    if (argc != 4) {
+        my_putstr("syntax error");
+        return 84;
+    }
     where_to_start(buff, argv[1], argv[2], argv[3]);
     return 0;
 }
