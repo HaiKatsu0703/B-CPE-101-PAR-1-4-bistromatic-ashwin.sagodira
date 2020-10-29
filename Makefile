@@ -6,6 +6,7 @@
 ##
 
 SRC	=	bistromatic.c	\
+		split_nb.c	\
 
 OBJ	=	$(SRC)
 

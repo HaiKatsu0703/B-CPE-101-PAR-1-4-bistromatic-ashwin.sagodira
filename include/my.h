@@ -32,3 +32,4 @@ char *add2(char *nmax, int r, int m);
 char *add(char *nmax, char *nmin);
 char *add_neg2(char *na, int r, int m);
 char *add_neg(char *na, char *nb);
+char *split_nb(char *tmp);

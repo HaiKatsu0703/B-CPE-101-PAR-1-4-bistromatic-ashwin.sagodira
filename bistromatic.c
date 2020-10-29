@@ -104,7 +104,7 @@ int where_to_start(char *str, char *defnb, char *defop, char *k)
     translate(str, defnb, defop);
     tmp = str;
     if (error(str) == 84) {
-        my_putstr("syntaxe error\n");
+        my_putstr("syntaxe error");
         return 0;
     }
     while (str[i] != ')') {
@@ -116,7 +116,8 @@ int where_to_start(char *str, char *defnb, char *defop, char *k)
     //my_putstr(tmp);
     //tmp = res_par(tmp); resultat du calcul des parentheses.
     //envoyer tmp dans fonction de ashwin
-    integrate_res(str, testmp, i, a);
+    //integrate_res(str, testmp, i, a);
+    //faire un if qui renvoi le integrate res si y a encore des parenthese
     return 0;
 }
 
