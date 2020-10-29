@@ -4,6 +4,7 @@
 ** File description:
 ** task01 Write a function that allocates memory and copies the string given as argument in it.
 */
+
 #include <stdlib.h>
 #include <unistd.h>
 
@@ -47,13 +48,3 @@ char *my_strdup(char const *src)
     str[a] = '\0';
     return str;
 }
-/*
-int main ()
-{
-    char *dest = my_strdup("bababe");
-    my_putstr(dest);
-    my_putchar('\n');
-    free(dest);
-    return 0;
-}
-*/

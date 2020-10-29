@@ -4,24 +4,14 @@
 ** File description:
 ** 
 */
-#include <string.h>
+
 #include <unistd.h>
-#include <criterion/criterion.h>
 
 int my_strlen(char const *str)
 {
-    int z = 0;
+    int i = 0;
 
-    while (str[z] != '\0')
-		z++;
-
-    return z;
+    while (str[i] != '\0')
+		i++;
+    return i;
 }
-
-/*
-Test(script_test, test)
-{
-    cr_assert_eq(my_strlen("toto"), 4);
-}
-
-*/

@@ -116,7 +116,7 @@ int where_to_start(char *str, char *defnb, char *defop, char *k)
     //my_putstr(tmp);
     //tmp = res_par(tmp); resultat du calcul des parentheses.
     //envoyer tmp dans fonction de ashwin
-    //integrate_res(str, testmp, i, a);
+    integrate_res(str, testmp, i, a);
     return 0;
 }
 

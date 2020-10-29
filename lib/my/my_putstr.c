@@ -2,29 +2,20 @@
 ** EPITECH PROJECT, 2020
 ** my_putstr
 ** File description:
-** 
+** fonction importante.
 */
 
 #include <unistd.h>
 
-void my_putchar_one(char c)
-{
-    write(1, &c, 1);
-}
+void my_putchar(char c);
 
-int my_putstr(char const *str)
+int  my_putstr(char const *str)
 {
-    int z = 0;
-    while (str[z] != '\0')
+    int i = 0;
+
+    while (str[i] != '\0')
     {
-        my_putchar_one(str[z]);
-        z = z + 1;
+        my_putchar(str[i]);
+        i++;
     }
 }
-/*
-int main()
-{
-    my_putstr("yo refait tous mec\n");
-    return 0;
-}
-*/

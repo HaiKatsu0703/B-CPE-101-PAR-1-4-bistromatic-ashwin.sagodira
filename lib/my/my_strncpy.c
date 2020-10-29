@@ -11,7 +11,6 @@ int my_strlen_cpy(char const *str)
 
     while (str[z] != '\0')
 		z++;
-
     return z;
 }
 
@@ -19,6 +18,7 @@ char *my_strncpy(char *dest, char const *src, int n)
 {
 	int z = 0;
 	int len = my_strlen_cpy(src);
+
 	while (src[z] != '\0' && z < len)
 	{
 		dest[z] = src[z];
@@ -26,7 +26,4 @@ char *my_strncpy(char *dest, char const *src, int n)
 	}
 	dest[z] = '\0';
 	return dest;
-	
 }
-
-
