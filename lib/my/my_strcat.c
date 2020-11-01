@@ -2,8 +2,9 @@
 ** EPITECH PROJECT, 2020
 ** my_strcat
 ** File description:
-** 
+** strcat*
 */
+
 
 #include <string.h>
 
@@ -14,6 +15,7 @@ int my_strlen_cat(char const *str)
     while (str[i] != '\0') {
         i ++;
     }
+    
     return(i);
 }
 

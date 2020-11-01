@@ -50,8 +50,10 @@ char *split_nbr(char *str, int w)
             j++;
             i++;
         }
+        
         char* newstr = malloc(sizeof(char) * j);
         int k = 0;
+        
         if (isneg) {
             newstr[0] = '-';
             k = 1;
@@ -62,8 +64,10 @@ char *split_nbr(char *str, int w)
         }
         tab[l] = newstr;
         if (l + 1 < nbstr) {
-            l++;       
+            l++;
+            
             char *op = malloc(sizeof(char) * 1);
+            
             if (str[i] == '-' && (i + 1 < strlen(str) && str[i + 1] == '-')) {
                 op[0] = '+';
                 dbneg = 1;
@@ -78,10 +82,14 @@ char *split_nbr(char *str, int w)
             l++;
         }        
     }
+    
     char *res;
+    int index = 0;
+    
     while (nbstr > 1) {
         
-        int index = 1;
+        index = 1;
+        
         for (int i = 1; i < nbstr; i += 2) {
             if (tab[i][0] == '*' || tab[i][0] == '/' || tab[i][0] == '%') {
                 index = i;

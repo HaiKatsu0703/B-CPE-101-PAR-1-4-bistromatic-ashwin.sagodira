@@ -21,7 +21,6 @@ SRC	=	my_putstr.c	\
 		my_strncpy.c	\
 		my_getnbr.c	\
 		my_strdup.c	\
-		my_result.c	\
 		add_positive.c	\
 		infin_add.c	\
 		infin_div.c	\
