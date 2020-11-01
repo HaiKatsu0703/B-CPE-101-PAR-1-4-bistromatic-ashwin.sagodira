@@ -5,7 +5,6 @@
 ** 
 */
 
-#include <stdio.h>
 #include "../../include/my.h"
 #include <stdlib.h>
 #include <string.h>
