@@ -1,8 +1,8 @@
 /*
 ** EPITECH PROJECT, 2020
-** man_help
+** my_priority
 ** File description:
-** 
+** priority and operation
 */
 
 #include "../../include/my.h"
@@ -12,9 +12,9 @@
 char *split_nbr(char *str, int w)
 {
     int a = 0;
-
-	if (w == 0)
-		str[my_strlen(str) - 1] = '\0';
+    
+    if (w == 0)
+        str[my_strlen(str) - 1] = '\0';
     for (int i = 0; i < strlen(str); i++) {
         if (str[i] == '+' || str[i] == '-' || str[i] == '*' ||
             str[i] == '/' ||  str[i] == '%') {
@@ -24,16 +24,18 @@ char *split_nbr(char *str, int w)
                 a++;
         }
     }
+    
     int nbstr = 2 * a + 1;
     char **tab = malloc(sizeof(char *) * (nbstr));
     int l = 0;
     int i = 0;
+    int j;
     int isneg = 0;
     int dbneg = 0;
     
     while (i < strlen(str)) {
 
-        int j = 0;
+        j = 0;
         if (!i && str[i] == '-')
             isneg = 1;
         if (isneg) {

@@ -47,6 +47,7 @@ char *mod_pos(char *nbr1, char *nbr2)
     int c = 0;
     char *str = malloc(sizeof(char) * (my_strlen(nbr1) + my_strlen(nbr2)+1));
     char *save = my_strdup2(nbr2);
+    
     while (c == 0) {
         c = compare(nbr1, str);
         if (c == 0)
