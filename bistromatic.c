@@ -29,7 +29,7 @@ char *integrate_res(char *str, char *tmp, int i, int a)
 {
     int k = my_strlen(tmp);
     int l = i;
-    char *fin = malloc(sizeof(char *) * my_strlen(str));// - i);
+    char *fin = malloc(sizeof(char *) * my_strlen(str));
 
     i++;
     for (int j = 0; i < my_strlen(str); j++) {
