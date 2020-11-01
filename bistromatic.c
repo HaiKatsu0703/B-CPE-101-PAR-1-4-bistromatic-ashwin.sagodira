@@ -5,53 +5,10 @@
 ** The goal of this project is to write a program that will display the result of an evaluated mathematical ex-pression. The expression will be composed of infinite integers that can be expressed in any base.The program must handle the following operators:+-'*'/%, parentheses, operation priorities and syntax errors,but not float numbers.
 */
 
+#include <stdio.h>
 #include <unistd.h>
 #include "include/my.h"
-
-int chiant(int i, char *str)
-{
-    if (str[i] == ')') {
-        i++;
-        if (str[i] == '+' || str[i] == '-' || str[i] == '*' || str[i] == '%'
-            || str[i] == '/' || str[i] == ')' || str[i] == '\n')
-            return 0;
-        else {
-            return 84;
-        }
-    } else {
-        i--;
-        if (str[i] == '+' || str[i] == '-' || str[i] == '*'
-            || str[i] == '%' || str[i] == '/' || str[i] == '(')
-            return 0;
-        else {
-            return 84;
-        }
-    }
-    return 0;
-}
-
-int error(char *str)
-{
-    int j = 0;
-    int k = 0;
-
-    for (int i = 0; str[i] != '\n'; i++) {
-        if (str[i] == ')') {
-            j++;
-            if (chiant(i, str) == 84)
-                return 84;
-        }
-        if (str[i] == '(') {
-            k++;
-            if (chiant(i, str) == 84)
-                return 84;
-        }
-    }
-    if (j != k) {
-        return 84;
-    }
-    return 0;
-}
+#include <stdlib.h>
 
 char *isolate_calc(int i, int a, char *tmp)
 {
@@ -66,7 +23,6 @@ char *isolate_calc(int i, int a, char *tmp)
         j++;
     }
     tmp[j] = '\0';
-    my_putstr(tmp);
     return tmp;
 }
 
@@ -74,7 +30,7 @@ char *integrate_res(char *str, char *tmp, int i, int a)
 {
     int k = my_strlen(tmp);
     int l = i;
-    char fin[my_strlen(str) - i];
+    char *fin = malloc(sizeof(char *) * my_strlen(str));// - i);
 
     i++;
     for (int j = 0; i < my_strlen(str); j++) {
@@ -85,39 +41,68 @@ char *integrate_res(char *str, char *tmp, int i, int a)
         str[a] = tmp[j];
         a++;
     }
-    for (int j = 0; fin[j] != '\n'; j++) {
+    for (int j = 0; fin[j] != '\0'; j++) {
         str[a] = fin[j];
         a++;
     }
     str[a] = '\0';
-    my_putstr(str);
     return str;
 }
 
-int where_to_start(char *str, char *defnb, char *defop, char *k)
+int next(char *str, char *defnb, char *defop)
 {
     int a = 0;
     int i = 0;
-    char *tmp;
-    char testmp[] = "1090";
+    char *tmp = my_strdup2(str);
+    int h = 0;
 
-    translate(str, defnb, defop);
-    tmp = str;
-    if (error(str) == 84) {
-        my_putstr("syntaxe error");
-        return 0;
-    }
     while (str[i] != ')') {
         if (str[i] == '(')
             a = i;
         i++;
     }
-    //isolate_calc(i, a, tmp);
-    //my_putstr(tmp);
-    //tmp = res_par(tmp); resultat du calcul des parentheses.
-    //envoyer tmp dans fonction de ashwin
-    //integrate_res(str, testmp, i, a);
-    //faire un if qui renvoi le integrate res si y a encore des parenthese
+    if (a != 0) {
+        isolate_calc(i, a, tmp);
+        if (tmp[h] == '-' && tmp[h + 1] == '-') {
+            for (int b = 2; b < my_strlen(tmp); b++) {
+                tmp[h] = tmp[b];
+                h++;
+            }
+            str[my_strlen(tmp) - 3] = '\0';
+        }
+    }
+    else {
+        if (str[h] == '-' && str[h + 1] == '-') {
+            for (int b = 2; b < my_strlen(str); b++) {
+                str[h] = str[b];
+                h++;
+            }
+            str[my_strlen(str) - 3] = '\0';
+            rev_translate(str, defnb, defop);
+            my_putstr(str);
+            return 0;
+        }
+        str = split_nbr(str, a);
+        rev_translate(str, defnb, defop);
+        my_putstr(str);
+        return 0;
+    }
+    tmp = split_nbr(tmp, a);
+    integrate_res(str, tmp, i, a);
+    next(str, defnb, defop);
+    return 0;
+}
+
+int where_to_start(char *str, char *defnb, char *defop, char *k)
+{
+    translate(str, defnb, defop);
+    if (error(str, k) == 84) {
+        my_putstr(SYNTAX_ERROR_MSG);
+        return 0;
+    }
+    if (next(str, defnb, defop) == 0) {
+        return 0;
+    }
     return 0;
 }
 
@@ -137,7 +122,7 @@ int main(int argc, char **argv)
     if (len < 0)
         return (84);
     if (argc != 4) {
-        my_putstr("syntax error");
+        my_putstr(SYNTAX_ERROR_MSG);
         return 84;
     }
     where_to_start(buff, argv[1], argv[2], argv[3]);

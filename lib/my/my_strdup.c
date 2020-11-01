@@ -27,6 +27,7 @@ int  my_putstr_two(char const *str)
 int my_strlen_three(char const *str)
 {
     int i = 0;
+
     while (str[i] != '\0') {
         i ++;
     }

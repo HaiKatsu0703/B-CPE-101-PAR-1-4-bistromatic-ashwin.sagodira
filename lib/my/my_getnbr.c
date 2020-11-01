@@ -8,7 +8,7 @@
 int num(char const *str, int i)
 {
     int b = 0;
-    
+
     for (int i = 0; str[i] < '0' && str[i] > '9' || str[i] != '\0'; i++) {
         while (str[i] >= '0' && str[i] <= '9')
             return b;

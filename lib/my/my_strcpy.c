@@ -5,8 +5,6 @@
 ** 
 */
 
-#include <criterion/criterion.h>
-
 char *my_strcpy(char *dest, char const *src)
 {
 	int i = 0;

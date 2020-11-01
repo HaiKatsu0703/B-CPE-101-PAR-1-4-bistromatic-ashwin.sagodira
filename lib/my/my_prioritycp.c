@@ -1,0 +1,93 @@
+/*
+** EPITECH PROJECT, 2020
+** man_help
+** File description:
+** 
+*/
+
+#include "../../include/my.h"
+#include <stdlib.h>
+#include <string.h>
+
+char *split_nbr(char *str, int w)
+{
+    int a = 0;
+    
+    if (w == 0)
+		str[my_strlen(str) - 1] = '\0';
+    for (int i = 0; str[i] != '\0'; i++) {
+        if (str[i] == '+' || str[i] == '-' || str[i] == '*' ||
+            str[i] == '/' || str[i] == '%') {
+            a++;
+        }
+    }
+    int nbstr = 2 * a + 1;
+    char **tab = malloc(sizeof(char *) * (nbstr));
+    
+    int l = 0;
+    int i = 0;
+    while (i < strlen(str)) {
+        int j = 0;
+        while (str[i] >= '0' && str[i] <= '9') {
+            j++;
+            i++;
+        }
+        char* newstr = malloc(sizeof(char) * j);
+        for (int k = 0; k < j; k++) {
+            newstr[k] = str[i - j + k];
+        }
+        tab[l] = newstr;
+        if (l + 1 < nbstr) {
+            l++;
+            char *op = malloc(sizeof(char) * 1);
+            op[0] = str[i];
+            tab[l] = op;
+            i++;
+            l++;
+        }
+    }
+    
+    
+    char *res;
+    while (nbstr > 1) {
+        
+        int index = 1;
+        for (int i = 1; i < nbstr; i += 2) {
+            if (tab[i][0] == '*' || tab[i][0] == '/' || tab[i][0] == '%') {
+                index = i;
+                break;
+            }
+        }
+        if (tab[index][0] == '+') {
+            res = infin_add(tab[index - 1], tab[index + 1]);
+        }
+        else if (tab[index][0] == '-')
+            res = infin_add(tab[index - 1], add_minus(tab[index + 1]));
+        else if (tab[index][0] == '*')
+            res = infin_mult(tab[index - 1], tab[index + 1]);
+        else if (tab[index][0] == '/') {
+            if ((tab[index + 1])[0] == '0') {
+                my_putstr("syntax error");
+                return "";
+            }
+            else
+                res = infin_div(tab[index - 1], tab[index + 1]);
+        }
+        else if (tab[index][0] == '%') {
+            if ((tab[index + 1])[0] == '0') {
+                my_putstr("syntax error");
+                return "";
+            }
+            else
+                res = infin_mod(tab[index - 1], tab[index + 1]);
+        }
+        tab[index - 1] = res;
+        if (index + 1 < nbstr - 1) {
+            for (int j = index; j + 2 < nbstr; j++) {
+                tab[j] = tab[j + 2];
+            }
+        }
+        nbstr -= 2;
+    }
+    return res;
+}

@@ -32,7 +32,6 @@ char *add(char *nmax, char *nmin)
 {
     int m = 0;
     int r = 0;
-
     while (nmin[m] != '\0') {
         r = CTOI(nmin[m]) + CTOI(nmax[m]) + r;
         if (r > 9) {

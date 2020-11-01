@@ -53,6 +53,7 @@ char *add_neg(char *na, char *nb)
     int m = 0;
     int r = 0;
     int p = 0;
+
     while (nb[m] != '-' && nb[m] != '\0') {
         p = CTOI(na[m]) - CTOI(nb[m]) - r;
         if (p < 0) {
