@@ -15,7 +15,7 @@ char *split_nbr(char *str, int w)
     
     if (w == 0)
         str[my_strlen(str) - 1] = '\0';
-    for (int i = 0; i < strlen(str); i++) {
+    for (int i = 0; i < my_strlen(str); i++) {
         if (str[i] == '+' || str[i] == '-' || str[i] == '*' ||
             str[i] == '/' ||  str[i] == '%') {
             if (str[i] != '-')
@@ -33,7 +33,7 @@ char *split_nbr(char *str, int w)
     int isneg = 0;
     int dbneg = 0;
     
-    while (i < strlen(str)) {
+    while (i < my_strlen(str)) {
 
         j = 0;
         if (!i && str[i] == '-')
@@ -68,14 +68,14 @@ char *split_nbr(char *str, int w)
             
             char *op = malloc(sizeof(char) * 1);
             
-            if (str[i] == '-' && (i + 1 < strlen(str) && str[i + 1] == '-')) {
+            if (str[i] == '-' && (i + 1 < my_strlen(str) && str[i + 1] == '-')) {
                 op[0] = '+';
                 dbneg = 1;
             }
             else
                  op[0] = str[i];
             tab[l] = op;
-            if (!dbneg && i + 1 < strlen(str) && str[i + 1] == '-') {
+            if (!dbneg && i + 1 < my_strlen(str) && str[i + 1] == '-') {
                 isneg = 1;
             }
             i++;           
